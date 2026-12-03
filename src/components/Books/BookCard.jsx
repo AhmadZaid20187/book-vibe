@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HiOutlineStar } from "react-icons/hi";
 import BookTags from "./BookTags";
+// import BookTags from "./BookTags";
 
 export default function BookCard({ book }) {
   const { bookId, bookName, author, image, rating, category, tags } = book;
