@@ -20,7 +20,7 @@ export default function SortDropdown({ value, onChange }) {
           <option
             key={option.value}
             value={option.value}
-            className="bg-white text-dark"
+            className="bg-white text-black"
           >
             {option.label}
           </option>

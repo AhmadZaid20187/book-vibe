@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from "react";
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
   Cell,
+  Legend,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
-  XAxis,
-  YAxis,
 } from "recharts";
 import { getReadIds } from "@/components/lib/localStorage";
 import EmptyState from "@/components/ui/EmptyState";
@@ -46,6 +44,7 @@ export default function PagesChart({ books }) {
   const data = books
     .filter((book) => readIds.includes(book.bookId))
     .map((book) => ({ name: book.bookName, pages: book.totalPages }));
+  const totalPages = data.reduce((total, book) => total + book.pages, 0);
 
   if (data.length === 0) {
     return (
@@ -58,28 +57,47 @@ export default function PagesChart({ books }) {
 
   return (
     <div className="rounded-3xl bg-soft p-4 md:p-8">
-      <div className="h-[420px] w-full">
+      <div className="relative mx-auto h-[400px] w-full max-w-xl">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis
-              dataKey="name"
-              interval={0}
-              tickFormatter={shorten}
-              tick={{ fontSize: 12 }}
-            />
-            <YAxis />
-            <Tooltip cursor={{ fill: "rgba(0,0,0,0.05)" }} />
-            <Bar dataKey="pages" name="Pages" radius={[8, 8, 0, 0]}>
+          <PieChart>
+            <Pie
+              data={data}
+              dataKey="pages"
+              nameKey="name"
+              innerRadius="62%"
+              outerRadius="88%"
+              paddingAngle={4}
+              cornerRadius={10}
+              startAngle={90}
+              endAngle={-270}
+              stroke="none"
+            >
               {data.map((entry, index) => (
-                <Cell key={entry.name} fill={colors[index % colors.length]} />
+                <Cell
+                  key={`${entry.name}-${index}`}
+                  fill={colors[index % colors.length]}
+                />
               ))}
-            </Bar>
-          </BarChart>
+            </Pie>
+            <Tooltip formatter={(value) => [`${value} pages`, "Pages"]} />
+            <Legend
+              verticalAlign="bottom"
+              iconType="circle"
+              iconSize={8}
+              formatter={(value) => (
+                <span className="text-sm text-dark/80">{shorten(value)}</span>
+              )}
+            />
+          </PieChart>
         </ResponsiveContainer>
+
+        {/* Total in the middle of the donut */}
+        <div className="pointer-events-none absolute inset-x-0 top-[40%] -translate-y-1/2 text-center">
+          <p className="font-heading text-3xl font-bold text-dark">
+            {totalPages}
+          </p>
+          <p className="text-sm text-dark/60">total pages</p>
+        </div>
       </div>
     </div>
   );
