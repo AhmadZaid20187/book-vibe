@@ -1,17 +1,9 @@
+import { use } from "react";
 import BookCard from "../Books/BookCard";
 import { getAllBooks } from "../lib/getAllBooks";
 
-export default async function BooksSection() {
-  const books = await getAllBooks();
-  // const res = await fetch(
-  //   "https://raw.githubusercontent.com/AhmadZaid20187/book-vibe/main/public/data/booksData.json",
-  // );
-
-  // if (!res.ok) {
-  //   throw new Error(`Failed to load books: ${res.status} ${res.statusText}`);
-  // }
-
-  // const books = await res.json();
+export default function BooksSection() {
+  const books = use(getAllBooks());
 
   return (
     <section className="mt-24">

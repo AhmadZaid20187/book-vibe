@@ -2,14 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { HiOutlineStar } from "react-icons/hi";
 import BookTags from "./BookTags";
-// import BookTags from "./BookTags";
 
 export default function BookCard({ book }) {
   const { bookId, bookName, author, image, rating, category, tags } = book;
 
   return (
     <Link
-      href={`/books/${bookId}`}
+      href={`/book/${bookId}`}
       className="group flex flex-col rounded-2xl border border-dark/15 p-6 transition hover:border-primary/40 hover:shadow-lg"
     >
       {/* Cover */}

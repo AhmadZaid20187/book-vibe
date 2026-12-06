@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { HiMenu, HiX } from "react-icons/hi";
 import NavLink from "./NavLink";
@@ -21,7 +21,9 @@ export default function Navbar() {
         <ul className="hidden items-center gap-4 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <NavLink href={link.href}>{link.label}</NavLink>
+              <Suspense fallback={null}>
+                <NavLink href={link.href}>{link.label}</NavLink>
+              </Suspense>
             </li>
           ))}
         </ul>
@@ -59,9 +61,11 @@ export default function Navbar() {
           <ul className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <li key={link.href} className="flex">
-                <NavLink href={link.href} onClick={() => setOpen(false)}>
-                  {link.label}
-                </NavLink>
+                <Suspense fallback={null}>
+                  <NavLink href={link.href} onClick={() => setOpen(false)}>
+                    {link.label}
+                  </NavLink>
+                </Suspense>
               </li>
             ))}
           </ul>
